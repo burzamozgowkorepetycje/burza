@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wyszków cena (od 50 zł)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d0d0f; }
+  .ad { width: 1080px; box-sizing: border-box; background: #0d0d0f; color: #f5f4f0;
+        font-family: Inter, Helvetica, Arial, sans-serif; padding: var(--py) 96px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 700;
+         letter-spacing: 0.14em; text-transform: uppercase; color: #ffd400; }
+  .top .set { color: #9c9ca4; letter-spacing: 0.06em; font-weight: 500; text-transform: none; }
+  .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--gap); }
+  .hl { display: flex; flex-direction: column; gap: 4px; }
+  .hl div { font-size: 68px; font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; }
+  .hl .acc { color: #ffd400; }
+  .sub { font-size: 30px; font-weight: 500; line-height: 1.34; }
+  .chips { display: flex; gap: 16px; flex-wrap: wrap; }
+  .chips span { border: 2px solid #44444d; border-radius: 999px; padding: 14px 26px; font-size: 26px; font-weight: 600; }
+  .btn { display: flex; }
+  .btn span { background: #ffd400; color: #121214; font-size: 32px; font-weight: 700; padding: 26px 44px; border-radius: 999px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 500; color: #9c9ca4; }
+  /* ?t=blue - paleta niebieskiej reklamy z Jabłonny */
+  body.blue, .blue .ad { background: #2b37f2; }
+  .blue .ad { color: #ffffff; }
+  .blue .top, .blue .hl .acc { color: #fadf4b; }
+  .blue .top .set, .blue .foot { color: rgba(255,255,255,0.78); }
+  .blue .chips span { border-color: rgba(255,255,255,0.55); }
+  .blue .btn span { background: #fadf4b; }
+</style>
+</head>
+<body>
+<div class="ad" id="ad">
+  <div class="top"><span>Burza Mózgów</span><span class="set">Korepetycje</span></div>
+  <div class="mid">
+    <div class="hl">
+      <div>Korepetycje w Wyszkowie.</div>
+      <div>Zajęcia już od 50 zł</div>
+      <div class="acc">za godzinę.</div>
+    </div>
+    <div class="sub">Matematyka · polski · angielski · inne przedmioty</div>
+    <div class="chips"><span>5,0 · 100+ opinii</span><span>80% średni wynik</span><span>także online</span></div>
+    <div class="btn"><span>Bezpłatna diagnoza telefoniczna</span></div>
+  </div>
+  <div class="foot"><span>ul. Prosta 3 · ul. Sowińskiego 38, Wyszków</span><span>605 947 803</span></div>
+</div>
+<script>
+  // ?h=1080 | 1350 | 1920, ?t=blue - format jak w koncepcjach (padY 120/170/260, gap 34/44/58)
+  const h = +(new URLSearchParams(location.search).get('h') || 1080);
+  const py = { 1080: 120, 1350: 170, 1920: 260 }[h], gap = { 1080: 34, 1350: 44, 1920: 58 }[h];
+  if (new URLSearchParams(location.search).get('t') === 'blue') document.body.classList.add('blue');
+  const ad = document.getElementById('ad');
+  ad.style.height = h + 'px'; ad.style.setProperty('--py', py + 'px'); ad.style.setProperty('--gap', gap + 'px');
+</script>
+</body>
+</html>
